@@ -2,191 +2,359 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nora 🍓</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پیشبینی همسر آینده</title>
 <style>
- *{box-sizing:border-box}
- html,body{width:100%;height:100%;margin:0;overflow:hidden}
+ @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap');
+ *{box-sizing: border-box;margin: 0;padding: 0;}
  body{
-  display:grid;
-  place-items:center;
-  background:#080808;
-  color:#fff;
-  font-family:Arial,sans-serif
+  font-family:Vazirmatn, sans-serif;
+  background:#0c0e17;
+  color: white;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
  }
  
- #slider{
-  position:relative;
-  width:min(92vw,92vh);
-  height:min(92vw,92vh);
-  overflow:hidden;
-  touch-action:none;
-  cursor:grab
+ .container{
+  width: 100%;
+  max-width: 550px;
+  background: #151927;
+  border: 1px solid #292f42;
+  border-radius: 10px;
+  padding: 28px;
  }
- #slider:active{cursor:grabbing}
-  
- #track{
-  display:flex;
-  direction:ltr;
-  width:100%;
-  height:100%;
-  transition:transform .45s cubic-bezier(.22,.61,.36,1)
+ 
+ header{
+  text-align: center;
+  margin-bottom: 35px;
  }
-  
- .slide{
-  flex:0 0 100%;
-  min-width:0;
-  height:100%;
-  overflow:hidden
+ 
+ h1{
+  font-size: 23px;
+  margin-top: 8px;
  }
-
-.slide img{
+ 
+ .screen{
+  display:none;
+ }
+ 
+ .screen.active{
   display:block;
+ }
+ 
+ label{
+  display:block;
+  margin-bottom:12px;
+  font-size:14px;
+ }
+ 
+ input{
   width:100%;
-  height:100%;
-  object-fit:contain;
-}
+  padding:14px;
+  background:#0c101c;
+  border:1px solid #343b50;
+  border-radius:9px;
+  color:white;
+  font:inherit;
+  outline:none;
+ }
  
- .nav{
-  position:absolute;
-  top:50%;
-  z-index:10;
-  width:28px;
-  height:28px;
-  margin-top:-17px;
-  border:0;
-  border-radius:50%;
-  background:#666666;
-  color:#fff;
-  font-size:18px;
-  line-height:10px;
+ button{
+  width:100%;
+  padding:14px;
+  margin-top:18px;
+  background: #8665e8;
+  border:none;
+  border-radius: 9px;
+  color:white;
+  font:inherit;
+  font-weight:600;
   cursor:pointer;
-  opacity:.85;
-  transition:.2s;
-  backdrop-filter:blur(6px)
- }
- .nav:hover{background:#383838;opacity:1} 
- .prev{left:10px}
- .next{right:10px}
-  
- #dots{
-  position:fixed;
-  bottom:35px;
-  left:50%;
-  display:flex;
-  gap:5px;
-  direction:ltr;
-  transform:translateX(-50%)
  }
  
- .dot{
-  width:6px;
-  height:6px;
-  border-radius:50%;
-  background:#555;
-  cursor:pointer;
-  transition:.3s;
- }
- 
- .dot.active{
-  width:18px;
-  border-radius:5px;
-  background:#fff;
- }
- 
- @media(max-width:650px){
-  .nav{
-   display:none !important;
+ button:hover{
+  background:#9878f5;
   }
-  .prev{left:8px}
-  .next{right:8px}
- }
 
+.result-strip {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    direction: rtl;
+    margin: 25px 0;
+}
+
+.result-box {
+    min-width: 45px;
+    min-height: 48px;
+    padding: 8px;
+    border: 1px solid #51436f;
+    background: #202338;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #bba8ff;
+    font-size: 14px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.result-box.filled {
+    background: #382d5d;
+    border-color: #a78bfa;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+th, td {
+    padding: 13px 9px;
+    text-align: right;
+    border-bottom: 1px solid #30364a;
+}
+
+th {
+    color: #bdaaff;
+    background: #22283a;
+}
+
+tr:nth-child(even) {
+    background: #1b2030;
+}
+
+.report-title {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.report-title h2 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.report-title p {
+    color: #929bb0;
+    font-size: 12px;
+}
 </style>
 </head>
+
 <body>
-
-<main id="slider">
-<div id="track">
-<section class="slide">
-<img src="Slide1.PNG" width="100%" height="auto">
-</section>
-
-<section class="slide">
-<img src="Slide2.PNG" width="100%" height="auto">
-</section>
-
-<section class="slide">
-<img src="Slide3.PNG" width="100%" height="auto">
-</section>
-</div>
-
-<button class="nav prev" id="prev">›</button>
-<button class="nav next" id="next">‹</button>
-</main>
-
-<div id="dots">
-<i class="dot active"></i>
-<i class="dot"></i>
-<i class="dot"></i>
+<div class="container">
+ <header><h1>پیشبینی همسر آینده</h1></header>
+ 
+ <section id="welcome" class="screen active">
+  <label>نام خود را وارد کنید:</label>
+  <input id="username" placeholder="نام شما...">
+  <button onclick="start()">شروع</button>
+ </section>
+ 
+ <section id="analyzing" class="screen">
+  <div class="result-strip" id="strip"></div>
+ </section>
+ 
+ <section id="results" class="screen">
+  <div class="report-title">
+   <h2>نتیجه پیش‌بینی</h2>
+   <p id="reportName"></p>
+  </div>
+  
+  <table>
+   <thead>
+    <tr><th>مشخصات</th><th>نتیجه</th></tr>
+   </thead>
+   
+   <tbody id="resultTable"></tbody>
+  </table>
+  
+ <button onclick="restart()">دوباره</button>
+ </section>
 </div>
 
 <script>
-const slider=document.querySelector("#slider"),track=document.querySelector("#track"),slides=document.querySelectorAll(".slide"),dots=document.querySelectorAll(".dot"),prev=document.querySelector("#prev"),next=document.querySelector("#next");
-let index=0,startX=0,currentX=0,dragging=false;
 
-function update(){
-track.style.transform =
-`translate3d(${-index * slider.clientWidth}px,0,0)`;
-dots.forEach((dot,i)=>
-dot.classList.toggle("active",i===index)
-);
+const $ = id => document.getElementById(id);
+
+let userName = "";
+let data = [];
+let index = 0;
+
+const random = (min, max) =>
+    Math.floor(Math.random() * (max - min + 1)) + min;
+
+const choose = array =>
+    array[random(0, array.length - 1)];
+
+function generateData() {
+
+    data = [
+
+        ["جنسیت", choose(["زن", "مرد"])],
+
+        ["سن", random(1, 100) + " سال"],
+
+        ["قد", random(140, 240) + " سانتی متر"],
+
+        ["وزن", random(30, 200) + " کیلوگرم"],
+
+        ["قیافه و بدن", choose([
+            "بسیار زشت",
+            "زشت",
+            "نسبتاً زیبا",
+            "خوشگل",
+            "خیلی خوشگل",
+            "خوش تیپ",
+            "سکسی"
+        ])],
+
+        ["تحصیلات", choose([
+            "سیکل",
+            "دیپلم",
+            "فوق دیپلم",
+            "کارشناسی",
+            "کارشناسی ارشد",
+            "دکترا",
+            "فوق دکترا"
+        ])],
+
+        ["وضعیت مالی", choose([
+            "کارتن خواب",
+            "بی پول",
+            "10 میلیون حقوق",
+            "20 میلیون حقوق",
+            "50 میلیون حقوق",
+            "ثروتمند",
+            "میلیونر",
+            "میلیاردر"
+        ])],
+
+        ["تعداد فرزندان", random(0, 8) + " فرزند"]
+
+    ];
+
 }
 
-function go(i){
-index=Math.max(0,Math.min(i,slides.length-1));
-track.style.transition=".45s cubic-bezier(.22,.61,.36,1)";
-update();
+function showScreen(id) {
+
+    document.querySelectorAll(".screen").forEach(el => {
+        el.classList.remove("active");
+    });
+
+    $(id).classList.add("active");
+
 }
 
-dots.forEach((dot,i)=>dot.onclick=()=>go(i));
-prev.onclick=()=>go(index-1);
-next.onclick=()=>go(index+1);
+function start() {
 
-slider.onpointerdown=e=>{
-if(e.target.closest(".nav"))return;
-dragging=true;
-startX=currentX=e.clientX;
-track.style.transition="none";
-slider.setPointerCapture(e.pointerId);
-};
+    userName = $("username").value.trim();
 
-slider.onpointermove=e=>{
-if(!dragging)return;
-currentX=e.clientX;
-const distance=currentX-startX;
-track.style.transform =
-`translate3d(${-index * slider.clientWidth + distance}px,0,0)`;
-};
+    if (!userName) {
+        alert("اسمتو وارد کن");
+        return;
+    }
 
-slider.onpointerup=()=>{
-if(!dragging)return;
-dragging=false;
-const distance=currentX-startX;
-Math.abs(distance)>slider.clientWidth*.15?go(index+(distance<0?1:-1)):go(index);
-};
+    generateData();
+    index = 0;
 
-slider.onpointercancel=()=>{
-dragging=false;
-go(index);
-};
+    $("strip").innerHTML = "";
 
-onkeydown=e=>{
-if(e.key==="ArrowLeft")go(index+1);
-if(e.key==="ArrowRight")go(index-1);
-};
+    data.forEach(() => {
 
-update();
+        const box = document.createElement("div");
+
+        box.className = "result-box";
+        box.textContent = "+";
+
+        $("strip").appendChild(box);
+
+    });
+
+    showScreen("analyzing");
+    showNext();
+
+}
+
+function showNext() {
+
+    if (index >= data.length) {
+        setTimeout(showTable, 1000);
+        return;
+    }
+
+    setTimeout(() => {
+
+        const boxes = $("strip").children;
+
+        boxes[index].textContent = data[index][1];
+        boxes[index].classList.add("filled");
+
+        index++;
+
+        showNext();
+
+    }, 2000);
+
+}
+
+function showTable() {
+
+    showScreen("results");
+
+    $("reportName").textContent =
+        "اسم: " + userName;
+
+    $("resultTable").innerHTML = "";
+
+    data.forEach(item => {
+
+        const row = document.createElement("tr");
+
+        const first = document.createElement("td");
+        const second = document.createElement("td");
+
+        first.textContent = item[0];
+        second.textContent = item[1];
+
+        row.append(first, second);
+
+        $("resultTable").appendChild(row);
+
+    });
+
+}
+
+function restart() {
+
+    generateData();
+    index = 0;
+
+    $("strip").innerHTML = "";
+
+    data.forEach(() => {
+
+        const box = document.createElement("div");
+
+        box.className = "result-box";
+        box.textContent = "+";
+
+        $("strip").appendChild(box);
+
+    });
+
+    showScreen("analyzing");
+    showNext();
+
+}
+
 </script>
+
 </body>
 </html>
